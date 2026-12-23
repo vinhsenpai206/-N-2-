@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Đăng nhập | VEX PIXEL</title>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../CSS/Chung.css">
+  <link rel="stylesheet" href="../CSS/GioHang.css?v=2">
+  <link rel="stylesheet" href="../CSS/Responsive.css">
+</head>
+<body>
+  <!-- ===== ĐẦU TRANG (giống nhau ở mọi trang) ===== -->
+  <div class="thanh-tren">Miễn phí giao hàng toàn quốc, bảo hành chính hãng 12 tháng</div>
+  <header class="dau">
+    <a class="logo" href="TrangChu.html">VEX<span>PIXEL</span></a>
+
+    <!-- Ô tìm kiếm: gửi từ khóa (q) sang trang SanPham.html -->
+    <form class="tim" action="SanPham.html">
+      <input id="o-tim-kiem" name="q" placeholder="Tìm điện thoại, tai nghe, đồng hồ...">
+      <button>Tìm kiếm</button>
+    </form>
+
+    <nav>
+      <a href="TrangChu.html">Trang chủ</a>
+      <a href="SanPham.html">Sản phẩm</a>
+      <a id="lien-ket-quan-tri" href="QuanTri.html" style="display: none">Quản trị</a>
+      <a id="lien-ket-tai-khoan" href="DangNhap.html">Đăng nhập</a>
+      <a class="gio" href="GioHang.html">🛒<i id="dem-gio">0</i></a>
+    </nav>
+  </header>
+  <div class="dm-nav">
+    <a href="SanPham.html?dm=dt">Điện thoại</a>
+    <a href="SanPham.html?dm=mtb">Máy tính bảng</a>
+    <a href="SanPham.html?dm=tn">Tai nghe</a>
+    <a href="SanPham.html?dm=dh">Đồng hồ thông minh</a>
+    <a href="SanPham.html?hang=Xiaomi">Xiaomi</a>
+    <a href="SanPham.html?hang=Google+Pixel">Google Pixel</a>
+  </div>
+
+  <main>
+    <div class="hop-dn">
+      <h1>Đăng nhập</h1>
+      <form id="form-dn">
+        <label>Email
+          <input type="email" name="email" required>
+        </label>
+        <label>Mật khẩu
+          <input type="password" name="mk" required>
+        </label>
+        <p class="loi" id="loi"></p>
+        <button class="nut">Đăng nhập</button>
+      </form>
+      <p>Chưa có tài khoản? <a href="DangKy.html">Đăng ký</a></p>
+    </div>
+  </main>
+
+  <!-- ===== CHÂN TRANG (giống nhau ở mọi trang) ===== -->
+  <footer class="chan">
+    <div class="chan-luoi">
+      <div>
+        <h4>VEX PIXEL</h4>
+        <p>Cửa hàng Xiaomi và Google Pixel chính hãng.</p>
+      </div>
+      <div>
+        <h4>Sản phẩm</h4>
+        <a href="SanPham.html?dm=dt">Điện thoại</a>
+        <a href="SanPham.html?dm=mtb">Máy tính bảng</a>
+        <a href="SanPham.html?dm=tn">Tai nghe</a>
+        <a href="SanPham.html?dm=dh">Đồng hồ</a>
+      </div>
+      <div>
+        <h4>Địa chỉ cửa hàng</h4>
+        <p><b>Cơ sở 1:</b> Lê Quý Quỳnh, Mỹ Hào, Hưng Yên</p>
+        <p><b>Cơ sở 2:</b> Tuệ Tĩnh, Cẩm Giàng, Hải Dương</p>
+      </div>
+      <div>
+        <h4>Thông tin liên hệ</h4>
+        <div class="mang-xh">
+          <!-- Thay dấu # bằng đường link Facebook / Zalo của bạn, và đổi email bên dưới -->
+          <a class="dong-lh" href="#" target="_blank">
+            <span class="xh fb">
+              <svg viewBox="0 0 24 24"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H8v3h2.5V21h3z"/></svg>
+            </span>
+            Facebook
+          </a>
+          <a class="dong-lh" href="#" target="_blank">
+            <span class="xh zalo">Zalo</span>
+            Zalo
+          </a>
+          <a class="dong-lh" href="mailto:vexpixel@example.com">
+            <span class="xh mail">
+              <svg viewBox="0 0 24 24"><path d="M3 6h18v12H3z" fill="none" stroke="#fff" stroke-width="1.8"/><path d="m3 7 9 6.5L21 7" fill="none" stroke="#fff" stroke-width="1.8"/></svg>
+            </span>
+            vexpixel@example.com
+          </a>
+        </div>
+      </div>
+    </div>
+    <small>© 2026 VEX PIXEL. Đồ án 2 - Vũ Văn Vinh - 12524043</small>
+  </footer>
+
+  <!-- JavaScript đặt cuối trang để HTML tải xong trước -->
+  <script src="../JS/DuLieu.js?v=5"></script>
+  <script src="../JS/TienIch.js?v=33"></script>
+  <script src="../JS/DangNhap.js?v=5"></script>
+</body>
+</html>

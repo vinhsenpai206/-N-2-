@@ -1,0 +1,40 @@
+WEBSITE VEX PIXEL - HƯỚNG DẪN NHANH
+===================================
+
+CÁCH CHẠY
+  Mở file index.html (hoặc HTML/TrangChu.html) bằng Chrome / Edge / Firefox.
+  Không cần cài đặt gì thêm.
+
+TÀI KHOẢN MẪU
+  Admin     : admin@vexpixel.vn     / admin123
+  Nhân viên : nhanvien@vexpixel.vn  / nhanvien123
+  Khách hàng: đăng ký ở trang Đăng ký.
+
+CẤU TRÚC THƯ MỤC
+  HTML/  9 trang web (mỗi trang một file, có đầu trang và chân trang)
+  CSS/   Chung.css (dùng cho mọi trang), TrangChu.css, SanPham.css,
+         GioHang.css, QuanTri.css, Responsive.css (màn hình nhỏ)
+  JS/    DuLieu.js (dữ liệu 32 sản phẩm)
+         TienIch.js (hàm dùng chung: localStorage, giỏ hàng, thẻ sản phẩm)
+         mỗi trang một file: TrangChu.js, SanPham.js, ChiTiet.js, DangNhap.js,
+         DangKy.js, TaiKhoan.js, GioHang.js, ThanhToan.js, QuanTri.js
+  ANH/   ảnh sản phẩm (96 ảnh SVG, mỗi sản phẩm 3 màu)
+
+CÁCH WEBSITE HOẠT ĐỘNG
+  1. Mỗi trang HTML nạp: DuLieu.js -> TienIch.js -> file JS của riêng trang đó.
+  2. Dữ liệu (sản phẩm, tài khoản, giỏ hàng, đơn hàng) lưu trong localStorage
+     của trình duyệt với các khóa: vp_sp, vp_users, vp_user, vp_gio, vp_donhang.
+     Tồn kho sản phẩm lưu trong thuộc tính tonKho của vp_sp.
+     Sản phẩm cũ chưa có tồn kho được khởi tạo 10 sản phẩm để có thể dùng thử.
+  3. JavaScript đọc dữ liệu rồi đưa vào các ô có id trong HTML.
+
+QUẢN LÝ KHO VÀ DOANH THU
+  - Admin có thể xem, thêm và cập nhật số lượng tồn kho trong thẻ Sản phẩm.
+  - Đặt hàng kiểm tra và trừ kho; đơn bị hủy được hoàn kho một lần, xóa đơn chưa hoàn thành cũng hoàn kho.
+  - Báo cáo Doanh thu chỉ tính đơn đã hoàn thành, có lọc ngày và chi tiết từng đơn.
+
+MUỐN SỬA GÌ THÌ MỞ FILE NÀO
+  Đổi thông tin sản phẩm  -> JS/DuLieu.js (xóa dữ liệu trình duyệt để nạp lại)
+  Đổi màu sắc, kích thước -> CSS/Chung.css, CSS/SanPham.css ...
+  Đổi link Facebook/Zalo  -> phần "Chân trang" trong các file HTML
+  Đổi quyền Admin/Nhân viên -> JS/QuanTri.js (bảng QUYEN)

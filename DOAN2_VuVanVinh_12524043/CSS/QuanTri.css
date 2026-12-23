@@ -1,0 +1,85 @@
+/* ==========================================================
+   QUANTRI.CSS - Trang quản trị
+   ========================================================== */
+
+.qt-tab {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+.qt-tab button.on {
+  background: var(--cam);
+  color: #fff;
+}
+.thong-ke {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+.thong-ke div {
+  background: var(--trang);
+  border: 1px solid var(--vien);
+  border-radius: 12px;
+  padding: 20px;
+  color: var(--xam);
+}
+.thong-ke b {
+  display: block;
+  font-size: 1.7rem;
+  color: var(--muc);
+}
+.doanh-thu-thong-ke {
+  margin-bottom: 18px;
+}
+.doanh-thu-bo-loc {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+  align-items: end;
+  background: var(--trang);
+  border: 1px solid var(--vien);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 12px;
+}
+.doanh-thu-bo-loc label {
+  margin-bottom: 0;
+}
+.doanh-thu-bo-loc button {
+  justify-self: start;
+}
+.ghi-chu-doanh-thu {
+  color: var(--xam);
+  font-size: 0.9rem;
+  margin-bottom: 12px;
+}
+.qt-form {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  background: var(--trang);
+  border: 1px solid var(--vien);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+.qt-form .rong {
+  grid-column: 1/-1;
+}
+.bang-qt {
+  overflow-x: auto;
+}
+.bang-qt button {
+  margin-right: 6px;
+  padding: 4px 10px;
+  font-size: 0.8rem;
+}
+
+/* Mỗi thẻ (tab) của trang quản trị: mặc định ẩn, thẻ đang chọn có thêm lớp "hien" */
+.the-tab {
+  display: none;
+}
+.the-tab.hien {
+  display: block;
+}

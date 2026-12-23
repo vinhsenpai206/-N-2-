@@ -1,0 +1,369 @@
+/* ==========================================================
+   SANPHAM.CSS - Thẻ sản phẩm, bộ lọc, trang chi tiết sản phẩm
+   ========================================================== */
+
+/* ----- 1. Danh sách sản phẩm: bộ lọc và thẻ sản phẩm (có bảng thông số khi rê chuột) ----- */
+.bo-cuc {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+.loc {
+  background: var(--trang);
+  border: 1px solid var(--vien);
+  border-radius: 12px;
+  padding: 18px;
+  position: sticky;
+  top: 80px;
+}
+.loc h3 {
+  margin-bottom: 12px;
+}
+.kq {
+  color: var(--xam);
+  margin-bottom: 12px;
+}
+.the {
+  background: var(--trang);
+  border: 1px solid var(--vien);
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.the-anh {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+}
+.the-anh img {
+  width: 100%;
+  aspect-ratio: 8/7;
+  object-fit: cover;
+}
+.trang-chu .the-anh img {
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  background: var(--trang);
+}
+.the-anh img[src*="google-pixel-10pro-fold-mauden.png"],
+.the-anh img[src*="google-pixel-10pro-fold-mautranggom.png"],
+.the-anh img[src*="google-pixel-10pro-fold-mamxam.png"],
+.the-anh img[src*="google-pixel-10proXL-mauden.png"],
+.the-anh img[src*="google-pixel-10proXL-mautrang.png"],
+.the-anh img[src*="google-pixel-10proXL-mauxam.png"],
+.the-anh img[src*="google-pixel-10pro-mauden.png"],
+.the-anh img[src*="google-pixel-10pro-mautrang.png"],
+.the-anh img[src*="google-pixel-10pro-mauxam.png"],
+.the-anh img[src*="google-pixel-9proXL-mauden.png"],
+.the-anh img[src*="google-pixel-9proXL-mautrang.png"],
+.the-anh img[src*="google-pixel-9proXL-mauxam.png"],
+.the-anh img[src*="xiaomi-pad-6max-14-mauxam.png"],
+.the-anh img[src*="xiaomi-pad-6max-14-maubac.png"],
+.the-anh img[src*="xiaomi-pad-6max-14-mauxanhduong.png"],
+.the-anh img[src*="xiaomi-15-mauden.png"],
+.the-anh img[src*="xiaomi-15-mautrang.png"],
+.the-anh img[src*="xiaomi-15-mauxanhduong.png"],
+.the-anh img[src*="xiaomi-14-ultra-mauden.png"],
+.the-anh img[src*="xiaomi-14-ultra-mautrang.png"],
+.the-anh img[src*="xiaomi-14-ultra-mauxanhduong.png"],
+.the-anh img[src*="xiaomi-14t-pro-mauden.png"],
+.the-anh img[src*="xiaomi-14t-pro-mautrang.png"],
+.the-anh img[src*="xiaomi-14t-pro-mauxanhduong.png"],
+.the-anh img[src*="xiaomi-buds-mauden.png"],
+.the-anh img[src*="xiaomi-buds-mautrang.png"],
+.the-anh img[src*="xiaomi-buds-mauvangchampagne.png"] {
+  object-fit: contain;
+  background: var(--trang);
+}
+.the-ts {
+  list-style: none;
+  position: absolute;
+  inset: 0;
+  background: rgba(16, 20, 24, 0.92);
+  color: #fff;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 7px;
+  font-size: 0.8rem;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: 0.25s;
+}
+.the:hover .the-ts,
+.the:focus-within .the-ts {
+  opacity: 1;
+  transform: none;
+}
+.the-ts li {
+  display: flex;
+  flex-direction: column;
+}
+.the-ts b {
+  color: #ffb27a;
+  font-weight: 500;
+  font-size: 0.72rem;
+}
+.the-nhan {
+  display: flex;
+  gap: 6px;
+}
+.nhan {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 99px;
+  align-self: flex-start;
+}
+.nhan.xm {
+  background: #fff0e6;
+  color: #c24d00;
+}
+.nhan.gp {
+  background: #e8f0fe;
+  color: #1558b8;
+}
+.nhan.flagship {
+  background: var(--muc);
+  color: #fff;
+}
+.the h3 {
+  font-size: 1rem;
+  min-height: 2.9em;
+}
+.the-gia {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+}
+.the-gia strong {
+  color: #c62828;
+  font-size: 1.1rem;
+}
+.the-gia del {
+  color: var(--xam);
+  font-size: 0.82rem;
+}
+.the-nut {
+  display: flex;
+  gap: 8px;
+}
+.the-nut .nut {
+  flex: 1;
+  padding: 9px 6px;
+  font-size: 0.85rem;
+}
+.nut-cam {
+  background: var(--cam);
+}
+.nut-cam:hover {
+  background: #e55c00;
+}
+
+/* ----- 2. Trang chi tiết sản phẩm ----- */
+.ct {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  background: var(--trang);
+  border: 1px solid var(--vien);
+  border-radius: 14px;
+  padding: 28px;
+}
+.ct-anh > img {
+  border-radius: 12px;
+  width: 100%;
+}
+.ct-anh > img[src*="google-pixel-10pro-fold-mauden.png"],
+.ct-anh > img[src*="google-pixel-10pro-fold-mautranggom.png"],
+.ct-anh > img[src*="google-pixel-10pro-fold-mamxam.png"],
+.ct-anh > img[src*="google-pixel-10proXL-mauden.png"],
+.ct-anh > img[src*="google-pixel-10proXL-mautrang.png"],
+.ct-anh > img[src*="google-pixel-10proXL-mauxam.png"],
+.ct-anh > img[src*="google-pixel-10pro-mauden.png"],
+.ct-anh > img[src*="google-pixel-10pro-mautrang.png"],
+.ct-anh > img[src*="google-pixel-10pro-mauxam.png"],
+.ct-anh > img[src*="google-pixel-9proXL-mauden.png"],
+.ct-anh > img[src*="google-pixel-9proXL-mautrang.png"],
+.ct-anh > img[src*="google-pixel-9proXL-mauxam.png"],
+.ct-anh > img[src*="xiaomi-pad-6max-14-mauxam.png"],
+.ct-anh > img[src*="xiaomi-pad-6max-14-maubac.png"],
+.ct-anh > img[src*="xiaomi-pad-6max-14-mauxanhduong.png"],
+.ct-anh > img[src*="xiaomi-15-mauden.png"],
+.ct-anh > img[src*="xiaomi-15-mautrang.png"],
+.ct-anh > img[src*="xiaomi-15-mauxanhduong.png"],
+.ct-anh > img[src*="xiaomi-14-ultra-mauden.png"],
+.ct-anh > img[src*="xiaomi-14-ultra-mautrang.png"],
+.ct-anh > img[src*="xiaomi-14-ultra-mauxanhduong.png"],
+.ct-anh > img[src*="xiaomi-14t-pro-mauden.png"],
+.ct-anh > img[src*="xiaomi-14t-pro-mautrang.png"],
+.ct-anh > img[src*="xiaomi-14t-pro-mauxanhduong.png"],
+.ct-anh > img[src*="xiaomi-buds-mauden.png"],
+.ct-anh > img[src*="xiaomi-buds-mautrang.png"],
+.ct-anh > img[src*="xiaomi-buds-mauvangchampagne.png"] {
+  aspect-ratio: 8/7;
+  object-fit: contain;
+  background: var(--trang);
+}
+.thu-nho {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+.thu-nho button {
+  width: 72px;
+  border: 2px solid var(--vien);
+  border-radius: 8px;
+  padding: 0;
+  overflow: hidden;
+  cursor: pointer;
+  background: none;
+}
+.thu-nho button.on {
+  border-color: var(--cam);
+}
+.thu-nho img[src*="google-pixel-10pro-fold-mauden.png"],
+.thu-nho img[src*="google-pixel-10pro-fold-mautranggom.png"],
+.thu-nho img[src*="google-pixel-10pro-fold-mamxam.png"],
+.thu-nho img[src*="google-pixel-10proXL-mauden.png"],
+.thu-nho img[src*="google-pixel-10proXL-mautrang.png"],
+.thu-nho img[src*="google-pixel-10proXL-mauxam.png"],
+.thu-nho img[src*="google-pixel-10pro-mauden.png"],
+.thu-nho img[src*="google-pixel-10pro-mautrang.png"],
+.thu-nho img[src*="google-pixel-10pro-mauxam.png"],
+.thu-nho img[src*="google-pixel-9proXL-mauden.png"],
+.thu-nho img[src*="google-pixel-9proXL-mautrang.png"],
+.thu-nho img[src*="google-pixel-9proXL-mauxam.png"],
+.thu-nho img[src*="xiaomi-pad-6max-14-mauxam.png"],
+.thu-nho img[src*="xiaomi-pad-6max-14-maubac.png"],
+.thu-nho img[src*="xiaomi-pad-6max-14-mauxanhduong.png"],
+.thu-nho img[src*="xiaomi-15-mauden.png"],
+.thu-nho img[src*="xiaomi-15-mautrang.png"],
+.thu-nho img[src*="xiaomi-15-mauxanhduong.png"],
+.thu-nho img[src*="xiaomi-14-ultra-mauden.png"],
+.thu-nho img[src*="xiaomi-14-ultra-mautrang.png"],
+.thu-nho img[src*="xiaomi-14-ultra-mauxanhduong.png"],
+.thu-nho img[src*="xiaomi-14t-pro-mauden.png"],
+.thu-nho img[src*="xiaomi-14t-pro-mautrang.png"],
+.thu-nho img[src*="xiaomi-14t-pro-mauxanhduong.png"],
+.thu-nho img[src*="xiaomi-buds-mauden.png"],
+.thu-nho img[src*="xiaomi-buds-mautrang.png"],
+.thu-nho img[src*="xiaomi-buds-mauvangchampagne.png"] {
+  width: 100%;
+  aspect-ratio: 8/7;
+  object-fit: contain;
+  background: var(--trang);
+}
+.ct h1 {
+  font-size: 1.8rem;
+  margin: 8px 0;
+}
+.ct .gia {
+  font-size: 1.8rem;
+  color: #c62828;
+  font-weight: 800;
+  margin: 8px 0 16px;
+}
+.the-nhan {
+  display: flex;
+  gap: 6px;
+}
+.chon-mau {
+  margin: 16px 0 8px;
+  font-weight: 700;
+}
+.chon-mau span {
+  font-weight: 400;
+  color: var(--xam);
+}
+.mau {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.o-mau {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2px solid var(--vien);
+  cursor: pointer;
+  box-shadow: inset 0 0 0 3px #fff;
+}
+.o-mau.on {
+  border-color: var(--cam);
+}
+.uu-dai {
+  list-style: none;
+  margin: 0 0 16px;
+  color: var(--xam);
+  font-size: 0.9rem;
+}
+.uu-dai li::before {
+  content: "✓ ";
+  color: #2e7d32;
+  font-weight: 700;
+}
+.mua {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.mua input {
+  width: 80px;
+}
+.mua .nut-cam {
+  background: var(--cam);
+}
+.noi-bat {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.noi-bat div {
+  background: var(--nen);
+  border-radius: 10px;
+  padding: 12px;
+  font-size: 0.85rem;
+}
+.noi-bat b {
+  display: block;
+  color: var(--xam);
+  font-weight: 500;
+  font-size: 0.75rem;
+  margin-bottom: 2px;
+}
+.ct-ts {
+  background: var(--trang);
+  border: 1px solid var(--vien);
+  border-radius: 14px;
+  padding: 28px;
+  margin-top: 20px;
+}
+.ct-ts h2 {
+  margin-bottom: 12px;
+}
+.bang-ts {
+  width: 100%;
+  border-collapse: collapse;
+}
+.bang-ts td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--vien);
+}
+.bang-ts td:first-child {
+  color: var(--xam);
+  width: 30%;
+}
+.bang-ts .nhom th {
+  text-align: left;
+  background: var(--nen);
+  padding: 10px 12px;
+  font-size: 0.95rem;
+}
+

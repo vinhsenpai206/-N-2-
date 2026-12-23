@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quản trị | VEX PIXEL</title>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../CSS/Chung.css">
+  <link rel="stylesheet" href="../CSS/GioHang.css?v=2">
+  <link rel="stylesheet" href="../CSS/QuanTri.css?v=2">
+  <link rel="stylesheet" href="../CSS/Responsive.css">
+</head>
+<body>
+  <!-- ===== ĐẦU TRANG (giống nhau ở mọi trang) ===== -->
+  <div class="thanh-tren">Miễn phí giao hàng toàn quốc, bảo hành chính hãng 12 tháng</div>
+  <header class="dau">
+    <a class="logo" href="TrangChu.html">VEX<span>PIXEL</span></a>
+
+    <!-- Ô tìm kiếm: gửi từ khóa (q) sang trang SanPham.html -->
+    <form class="tim" action="SanPham.html">
+      <input id="o-tim-kiem" name="q" placeholder="Tìm điện thoại, tai nghe, đồng hồ...">
+      <button>Tìm kiếm</button>
+    </form>
+
+    <nav>
+      <a href="TrangChu.html">Trang chủ</a>
+      <a href="SanPham.html">Sản phẩm</a>
+      <a id="lien-ket-quan-tri" href="QuanTri.html" style="display: none">Quản trị</a>
+      <a id="lien-ket-tai-khoan" href="DangNhap.html">Đăng nhập</a>
+      <a class="gio" href="GioHang.html">🛒<i id="dem-gio">0</i></a>
+    </nav>
+  </header>
+  <div class="dm-nav">
+    <a href="SanPham.html?dm=dt">Điện thoại</a>
+    <a href="SanPham.html?dm=mtb">Máy tính bảng</a>
+    <a href="SanPham.html?dm=tn">Tai nghe</a>
+    <a href="SanPham.html?dm=dh">Đồng hồ thông minh</a>
+    <a href="SanPham.html?hang=Xiaomi">Xiaomi</a>
+    <a href="SanPham.html?hang=Google+Pixel">Google Pixel</a>
+  </div>
+
+  <main>
+    <div class="khung" id="quan-tri">
+
+      <!-- Thông báo khi không có quyền (mặc định ẩn) -->
+      <div class="hop-dn" id="thong-bao-quyen" style="display: none">
+        <h1>Chỉ dành cho Admin và nhân viên</h1>
+        <a class="nut" href="DangNhap.html?tiep=QuanTri.html">Đăng nhập quản trị</a>
+      </div>
+
+      <!-- Nội dung quản trị -->
+      <div id="noi-dung-quan-tri">
+        <h1 class="tieu-de">Trang quản trị VEX PIXEL</h1>
+        <p>Vai trò đăng nhập: <b id="vai-tro"></b></p>
+
+        <!-- Các nút chuyển thẻ -->
+        <div class="qt-tab">
+          <button class="nut nut-phu" id="nut-tk" onclick="chonTab('tk')">Thống kê</button>
+          <button class="nut nut-phu" id="nut-sp" onclick="chonTab('sp')">Sản phẩm</button>
+          <button class="nut nut-phu" id="nut-dh" onclick="chonTab('dh')">Đơn hàng</button>
+          <button class="nut nut-phu" id="nut-nd" onclick="chonTab('nd')">Người dùng</button>
+          <button class="nut nut-phu" id="nut-dt" onclick="chonTab('dt')">Doanh thu</button>
+        </div>
+
+        <!-- Thẻ 1: Thống kê (chỉ Admin) -->
+        <div class="the-tab" id="tab-tk">
+          <div class="thong-ke">
+            <div><b id="so-sp">0</b>Sản phẩm</div>
+            <div><b id="so-don">0</b>Đơn hàng</div>
+            <div><b id="doanh-thu">0</b>Doanh thu</div>
+            <div><b id="so-nguoi-dung">0</b>Người dùng</div>
+          </div>
+        </div>
+
+        <!-- Thẻ 2: Sản phẩm -->
+        <div class="the-tab" id="tab-sp">
+          <form class="qt-form" id="form-sp">
+            <label>Tên sản phẩm
+              <input name="ten" required>
+            </label>
+            <label>Thương hiệu
+              <select name="hang">
+                <option>Xiaomi</option>
+                <option>Google Pixel</option>
+              </select>
+            </label>
+            <label>Danh mục
+              <select name="dm">
+                <option value="dt">Điện thoại</option>
+                <option value="mtb">Máy tính bảng</option>
+                <option value="tn">Tai nghe</option>
+                <option value="dh">Đồng hồ thông minh</option>
+              </select>
+            </label>
+            <label>Giá (VNĐ)
+              <input type="number" name="gia" min="0" required>
+            </label>
+            <label>Số lượng tồn kho
+              <input type="number" name="tonKho" min="0" step="1" value="0" required>
+            </label>
+            <label class="rong">Thông số (mỗi dòng: Nhãn: Giá trị)
+              <textarea name="ts" rows="4"></textarea>
+            </label>
+            <div class="rong">
+              <button class="nut" id="nut-luu-sp">Thêm sản phẩm</button>
+              <button type="button" class="nut nut-phu" id="nut-huy-sp" style="display: none" onclick="huySua()">Hủy</button>
+              <span class="loi" id="loi-sp"></span>
+            </div>
+          </form>
+          <div class="bang-qt">
+            <table class="bang">
+              <thead><tr><th>Ảnh</th><th>Tên</th><th>Hãng</th><th>Danh mục</th><th>Giá</th><th>Tồn kho</th><th></th></tr></thead>
+              <tbody id="bang-sp"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Thẻ 3: Đơn hàng -->
+        <div class="the-tab" id="tab-dh">
+          <div class="bang-qt">
+            <table class="bang">
+              <thead><tr><th>Mã</th><th>Khách</th><th>Sản phẩm</th><th>Tổng</th><th>Thanh toán</th><th>Trạng thái</th></tr></thead>
+              <tbody id="bang-don"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Thẻ 4: Người dùng (chỉ Admin) -->
+        <div class="the-tab" id="tab-nd">
+          <form class="qt-form" id="form-nv">
+            <label>Họ tên nhân viên
+              <input name="ten" required>
+            </label>
+            <label>Email
+              <input type="email" name="email" required>
+            </label>
+            <label>Số điện thoại
+              <input name="sdt" pattern="0[0-9]{9}" title="10 chữ số, bắt đầu bằng 0" required>
+            </label>
+            <label>Mật khẩu (tối thiểu 6 ký tự)
+              <input type="password" name="mk" minlength="6" required>
+            </label>
+            <div class="rong">
+              <button class="nut">Thêm tài khoản nhân viên</button>
+              <span class="loi" id="loi-nv"></span>
+            </div>
+          </form>
+          <div class="bang-qt">
+            <table class="bang">
+              <thead><tr><th>Họ tên</th><th>Email</th><th>SĐT</th><th>Vai trò</th><th></th></tr></thead>
+              <tbody id="bang-nguoi-dung"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Thẻ 5: Báo cáo doanh thu (chỉ Admin) -->
+        <div class="the-tab" id="tab-dt">
+          <div class="doanh-thu-bo-loc">
+            <label>Từ ngày
+              <input type="date" id="doanh-thu-tu" onchange="veDoanhThu()">
+            </label>
+            <label>Đến ngày
+              <input type="date" id="doanh-thu-den" onchange="veDoanhThu()">
+            </label>
+            <button type="button" class="nut nut-phu" onclick="xoaLocDoanhThu()">Xóa bộ lọc</button>
+          </div>
+          <p class="loi" id="loi-doanh-thu"></p>
+          <p class="ghi-chu-doanh-thu">Doanh thu chỉ tính đơn hàng đã hoàn thành; đơn chờ xử lý, đang giao và đã hủy không được tính.</p>
+          <div class="thong-ke doanh-thu-thong-ke">
+            <div><b id="tong-doanh-thu">0₫</b>Doanh thu thực nhận</div>
+            <div><b id="so-don-hoan-thanh">0</b>Đơn hoàn thành</div>
+            <div><b id="so-san-pham-da-ban">0</b>Sản phẩm đã bán</div>
+            <div><b id="gia-tri-don-trung-binh">0₫</b>Giá trị trung bình / đơn</div>
+          </div>
+          <div class="bang-qt">
+            <table class="bang">
+              <thead><tr><th>Mã đơn / Ngày</th><th>Khách hàng</th><th>Sản phẩm</th><th>Thanh toán</th><th>Doanh thu</th></tr></thead>
+              <tbody id="bang-doanh-thu"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===== CHÂN TRANG (giống nhau ở mọi trang) ===== -->
+  <footer class="chan">
+    <div class="chan-luoi">
+      <div>
+        <h4>VEX PIXEL</h4>
+        <p>Cửa hàng Xiaomi và Google Pixel chính hãng.</p>
+      </div>
+      <div>
+        <h4>Sản phẩm</h4>
+        <a href="SanPham.html?dm=dt">Điện thoại</a>
+        <a href="SanPham.html?dm=mtb">Máy tính bảng</a>
+        <a href="SanPham.html?dm=tn">Tai nghe</a>
+        <a href="SanPham.html?dm=dh">Đồng hồ</a>
+      </div>
+      <div>
+        <h4>Địa chỉ cửa hàng</h4>
+        <p><b>Cơ sở 1:</b> Lê Quý Quỳnh, Mỹ Hào, Hưng Yên</p>
+        <p><b>Cơ sở 2:</b> Tuệ Tĩnh, Cẩm Giàng, Hải Dương</p>
+      </div>
+      <div>
+        <h4>Thông tin liên hệ</h4>
+        <div class="mang-xh">
+          <!-- Thay dấu # bằng đường link Facebook / Zalo của bạn, và đổi email bên dưới -->
+          <a class="dong-lh" href="#" target="_blank">
+            <span class="xh fb">
+              <svg viewBox="0 0 24 24"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H8v3h2.5V21h3z"/></svg>
+            </span>
+            Facebook
+          </a>
+          <a class="dong-lh" href="#" target="_blank">
+            <span class="xh zalo">Zalo</span>
+            Zalo
+          </a>
+          <a class="dong-lh" href="mailto:vexpixel@example.com">
+            <span class="xh mail">
+              <svg viewBox="0 0 24 24"><path d="M3 6h18v12H3z" fill="none" stroke="#fff" stroke-width="1.8"/><path d="m3 7 9 6.5L21 7" fill="none" stroke="#fff" stroke-width="1.8"/></svg>
+            </span>
+            vexpixel@example.com
+          </a>
+        </div>
+      </div>
+    </div>
+    <small>© 2026 VEX PIXEL. Đồ án 2 - Vũ Văn Vinh - 12524043</small>
+  </footer>
+
+  <!-- JavaScript đặt cuối trang để HTML tải xong trước -->
+  <script src="../JS/DuLieu.js?v=32"></script>
+  <script src="../JS/TienIch.js?v=33"></script>
+  <script src="../JS/QuanTri.js?v=23"></script>
+</body>
+</html>

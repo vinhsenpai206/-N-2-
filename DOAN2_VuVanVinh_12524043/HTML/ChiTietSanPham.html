@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chi tiết sản phẩm | VEX PIXEL</title>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../CSS/Chung.css">
+  <link rel="stylesheet" href="../CSS/SanPham.css?v=29">
+  <link rel="stylesheet" href="../CSS/Responsive.css">
+</head>
+<body>
+  <!-- ===== ĐẦU TRANG (giống nhau ở mọi trang) ===== -->
+  <div class="thanh-tren">Miễn phí giao hàng toàn quốc, bảo hành chính hãng 12 tháng</div>
+  <header class="dau">
+    <a class="logo" href="TrangChu.html">VEX<span>PIXEL</span></a>
+
+    <!-- Ô tìm kiếm: gửi từ khóa (q) sang trang SanPham.html -->
+    <form class="tim" action="SanPham.html">
+      <input id="o-tim-kiem" name="q" placeholder="Tìm điện thoại, tai nghe, đồng hồ...">
+      <button>Tìm kiếm</button>
+    </form>
+
+    <nav>
+      <a href="TrangChu.html">Trang chủ</a>
+      <a href="SanPham.html">Sản phẩm</a>
+      <a id="lien-ket-quan-tri" href="QuanTri.html" style="display: none">Quản trị</a>
+      <a id="lien-ket-tai-khoan" href="DangNhap.html">Đăng nhập</a>
+      <a class="gio" href="GioHang.html">🛒<i id="dem-gio">0</i></a>
+    </nav>
+  </header>
+  <div class="dm-nav">
+    <a href="SanPham.html?dm=dt">Điện thoại</a>
+    <a href="SanPham.html?dm=mtb">Máy tính bảng</a>
+    <a href="SanPham.html?dm=tn">Tai nghe</a>
+    <a href="SanPham.html?dm=dh">Đồng hồ thông minh</a>
+    <a href="SanPham.html?hang=Xiaomi">Xiaomi</a>
+    <a href="SanPham.html?hang=Google+Pixel">Google Pixel</a>
+  </div>
+
+  <main>
+    <div class="khung" id="chi-tiet">
+      <!-- Khối trên: ảnh và thông tin (các ô trống do ChiTiet.js điền) -->
+      <div class="ct">
+        <div class="ct-anh">
+          <img id="anh-chinh" src="" alt="">
+          <div class="thu-nho" id="thu-nho"></div>
+        </div>
+        <div>
+          <div class="the-nhan">
+            <span id="nhan-hang" class="nhan"></span>
+            <span class="nhan flagship">Flagship</span>
+          </div>
+          <h1 id="ten-sp"></h1>
+          <div class="gia" id="gia-sp"></div>
+          <p id="mo-ta"></p>
+
+          <div class="chon-mau">Màu sắc: <span id="ten-mau"></span></div>
+          <div class="mau" id="chon-mau"></div>
+
+          <ul class="uu-dai">
+            <li>Chính hãng nguyên seal, bảo hành 12 tháng</li>
+            <li>Miễn phí giao hàng toàn quốc</li>
+            <li>Đổi trả trong 7 ngày nếu lỗi nhà sản xuất</li>
+          </ul>
+
+          <div class="mua">
+            <input type="number" id="sl" value="1" min="1" max="10">
+            <small id="ton-kho-sp"></small>
+            <button class="nut nut-phu" onclick="themTuTrang()">Thêm vào giỏ</button>
+            <button class="nut nut-cam" onclick="muaNgayTuTrang()">Mua ngay</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Khối dưới: thông số -->
+      <div class="ct-ts">
+        <h2>Thông số nổi bật</h2>
+        <div class="noi-bat" id="noi-bat"></div>
+        <h2>Thông số kỹ thuật chi tiết</h2>
+        <table class="bang-ts" id="bang-ts"></table>
+      </div>
+    </div>
+
+    <div class="khung">
+      <h2 class="tieu-de">Sản phẩm cùng loại</h2>
+      <div class="luoi" id="lien-quan"></div>
+    </div>
+  </main>
+
+  <!-- ===== CHÂN TRANG (giống nhau ở mọi trang) ===== -->
+  <footer class="chan">
+    <div class="chan-luoi">
+      <div>
+        <h4>VEX PIXEL</h4>
+        <p>Cửa hàng Xiaomi và Google Pixel chính hãng.</p>
+      </div>
+      <div>
+        <h4>Sản phẩm</h4>
+        <a href="SanPham.html?dm=dt">Điện thoại</a>
+        <a href="SanPham.html?dm=mtb">Máy tính bảng</a>
+        <a href="SanPham.html?dm=tn">Tai nghe</a>
+        <a href="SanPham.html?dm=dh">Đồng hồ</a>
+      </div>
+      <div>
+        <h4>Địa chỉ cửa hàng</h4>
+        <p><b>Cơ sở 1:</b> Lê Quý Quỳnh, Mỹ Hào, Hưng Yên</p>
+        <p><b>Cơ sở 2:</b> Tuệ Tĩnh, Cẩm Giàng, Hải Dương</p>
+      </div>
+      <div>
+        <h4>Thông tin liên hệ</h4>
+        <div class="mang-xh">
+          <!-- Thay dấu # bằng đường link Facebook / Zalo của bạn, và đổi email bên dưới -->
+          <a class="dong-lh" href="https://www.facebook.com/vinh.vuvan.7583/?locale=vi_VN" target="_blank">
+            <span class="xh fb">
+              <svg viewBox="0 0 24 24"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H8v3h2.5V21h3z"/></svg>
+            </span>
+            Facebook
+          </a>
+          <a class="dong-lh" href="https://zalo.me/0366978514" target="_blank">
+            <span class="xh zalo">Zalo</span>
+            Zalo
+          </a>
+          <a class="dong-lh" href="https://mail.google.com/mail/u/0/#inbox" target="_blank">
+            <span class="xh mail">
+              <svg viewBox="0 0 24 24"><path d="M3 6h18v12H3z" fill="none" stroke="#fff" stroke-width="1.8"/><path d="m3 7 9 6.5L21 7" fill="none" stroke="#fff" stroke-width="1.8"/></svg>
+            </span>
+            vexpixel@example.com
+          </a>
+        </div>
+      </div>
+    </div>
+    <small>© 2026 VEX PIXEL. Đồ án 2 - Vũ Văn Vinh - 12524043</small>
+  </footer>
+
+  <!-- JavaScript đặt cuối trang để HTML tải xong trước -->
+  <script src="../JS/DuLieu.js?v=50"></script>
+  <script src="../JS/TienIch.js?v=50"></script>
+  <script src="../JS/ChiTiet.js?v=50"></script>
+</body>
+</html>

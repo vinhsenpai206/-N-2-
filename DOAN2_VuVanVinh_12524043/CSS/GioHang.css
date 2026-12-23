@@ -1,0 +1,114 @@
+/* ==========================================================
+   GIOHANG.CSS - Giỏ hàng, thanh toán, đăng nhập, đăng ký, tài khoản, bảng
+   ========================================================== */
+
+/* ----- 1. Giỏ hàng, thanh toán, bảng dữ liệu ----- */
+.hang-gio {
+  display: grid;
+  grid-template-columns: 90px 1fr auto auto auto;
+  gap: 16px;
+  align-items: center;
+  background: var(--trang);
+  border: 1px solid var(--vien);
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+.hang-gio img {
+  border-radius: 8px;
+}
+.hang-gio input {
+  width: 70px;
+}
+.xoa {
+  background: none;
+  border: 0;
+  color: #c62828;
+  cursor: pointer;
+  font-weight: 600;
+}
+.tong {
+  background: var(--trang);
+  border: 1px solid var(--vien);
+  border-radius: 12px;
+  padding: 20px;
+  text-align: right;
+  margin-top: 16px;
+}
+.tong strong {
+  font-size: 1.5rem;
+  color: #c62828;
+}
+.hai-cot {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+.hop {
+  background: var(--trang);
+  border: 1px solid var(--vien);
+  border-radius: 12px;
+  padding: 20px;
+}
+.bang {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--trang);
+}
+.bang th,
+.bang td {
+  padding: 10px;
+  border-bottom: 1px solid var(--vien);
+  text-align: left;
+  font-size: 0.9rem;
+}
+.trang-thai-don {
+  white-space: nowrap;
+}
+.nut-xoa-don {
+  margin-left: 10px;
+  padding: 4px 10px;
+  border: 1px solid #c62828;
+  border-radius: 6px;
+  background: #fff;
+  color: #c62828;
+  font: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+.nut-xoa-don:hover {
+  background: #c62828;
+  color: #fff;
+}
+
+.hang-gio small {
+  color: var(--xam);
+}
+
+/* ----- 2. Khung đăng nhập, đăng ký ----- */
+.hop-dn {
+  max-width: 420px;
+  margin: 48px auto;
+  background: var(--trang);
+  border: 1px solid var(--vien);
+  border-radius: 14px;
+  padding: 28px;
+}
+.hop-dn h1 {
+  margin-bottom: 16px;
+}
+.hop-dn .nut {
+  width: 100%;
+  margin-bottom: 12px;
+}
+.goi-y {
+  font-size: 0.82rem;
+  color: var(--xam);
+  margin-top: 12px;
+}
+.hop-dn a {
+  color: var(--xanh);
+  font-weight: 600;
+}
+

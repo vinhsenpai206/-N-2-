@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tài khoản | VEX PIXEL</title>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../CSS/Chung.css">
+  <link rel="stylesheet" href="../CSS/GioHang.css?v=2">
+  <link rel="stylesheet" href="../CSS/Responsive.css">
+  <link rel="stylesheet" href="../CSS/TaiKhoan.css?v=3">
+</head>
+<body>
+  <!-- ===== ĐẦU TRANG (giống nhau ở mọi trang) ===== -->
+  <div class="thanh-tren">Miễn phí giao hàng toàn quốc, bảo hành chính hãng 12 tháng</div>
+  <header class="dau">
+    <a class="logo" href="TrangChu.html">VEX<span>PIXEL</span></a>
+
+    <!-- Ô tìm kiếm: gửi từ khóa (q) sang trang SanPham.html -->
+    <form class="tim" action="SanPham.html">
+      <input id="o-tim-kiem" name="q" placeholder="Tìm điện thoại, tai nghe, đồng hồ...">
+      <button>Tìm kiếm</button>
+    </form>
+
+    <nav>
+      <a href="TrangChu.html">Trang chủ</a>
+      <a href="SanPham.html">Sản phẩm</a>
+      <a id="lien-ket-quan-tri" href="QuanTri.html" style="display: none">Quản trị</a>
+      <a id="lien-ket-tai-khoan" href="DangNhap.html">Đăng nhập</a>
+      <a class="gio" href="GioHang.html">🛒<i id="dem-gio">0</i></a>
+    </nav>
+  </header>
+  <div class="dm-nav">
+    <a href="SanPham.html?dm=dt">Điện thoại</a>
+    <a href="SanPham.html?dm=mtb">Máy tính bảng</a>
+    <a href="SanPham.html?dm=tn">Tai nghe</a>
+    <a href="SanPham.html?dm=dh">Đồng hồ thông minh</a>
+    <a href="SanPham.html?hang=Xiaomi">Xiaomi</a>
+    <a href="SanPham.html?hang=Google+Pixel">Google Pixel</a>
+  </div>
+
+  <main class="tai-khoan-main">
+    <div class="khung" id="tai-khoan">
+      <div class="tk-tieu-de">
+        <div>
+          <p class="tk-nhan-nho">TRUNG TÂM TÀI KHOẢN</p>
+          <h1>Tài khoản của tôi</h1>
+          <p class="tk-mo-ta">Quản lý hồ sơ và theo dõi tình trạng đơn hàng của bạn.</p>
+        </div>
+      </div>
+
+      <section class="tk-tong-quan" aria-label="Thông tin tài khoản">
+        <article class="tk-ho-so">
+          <div class="tk-ho-so-dau">
+            <div class="tk-avatar" id="tk-avatar" aria-hidden="true"></div>
+            <div>
+              <p class="tk-nhan-nho">HỒ SƠ CỦA BẠN</p>
+              <h2 id="tk-ten"></h2>
+              <span class="tk-vai-tro" id="tk-vai-tro"></span>
+            </div>
+          </div>
+          <div class="tk-lien-he">
+            <div>
+              <span>Email</span>
+              <strong id="tk-email"></strong>
+            </div>
+            <div>
+              <span>Số điện thoại</span>
+              <strong id="tk-sdt"></strong>
+            </div>
+          </div>
+          <button class="nut nut-phu tk-dang-xuat" onclick="dangXuat()">Đăng xuất</button>
+        </article>
+
+        <div class="tk-thong-ke" aria-label="Tổng quan đơn hàng">
+          <article class="tk-the-so">
+            <span>Tổng đơn hàng</span>
+            <strong id="tk-tong-don">0</strong>
+            <small>Tất cả trạng thái</small>
+          </article>
+          <article class="tk-the-so">
+            <span>Đang xử lý</span>
+            <strong id="tk-dang-xu-ly">0</strong>
+            <small>Chờ xử lý hoặc đang giao</small>
+          </article>
+          <article class="tk-the-so">
+            <span>Hoàn thành</span>
+            <strong id="tk-hoan-thanh">0</strong>
+            <small>Đơn đã giao thành công</small>
+          </article>
+          <article class="tk-the-so">
+            <span>Đã hủy</span>
+            <strong id="tk-da-huy">0</strong>
+            <small>Đơn đã hủy</small>
+          </article>
+        </div>
+      </section>
+
+      <section class="tk-don-hang">
+        <div class="tk-don-hang-dau">
+          <div>
+            <h2>Đơn hàng của tôi</h2>
+            <p>Xem lại đơn hàng và trạng thái xử lý mới nhất.</p>
+          </div>
+          <a class="nut" href="SanPham.html">Tiếp tục mua sắm</a>
+        </div>
+        <div class="tk-don-rong" id="khong-co-don" style="display: none">
+          <div class="tk-don-rong-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M5 8h14l-1 12H6L5 8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M9 9V6a3 3 0 0 1 6 0v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3>Bạn chưa có đơn hàng</h3>
+          <p>Các đơn hàng bạn đặt sẽ được hiển thị tại đây.</p>
+          <a class="nut nut-phu" href="SanPham.html">Khám phá sản phẩm</a>
+        </div>
+        <div class="tk-bang-boc" id="vung-bang-don" style="display: none">
+          <div class="tk-bang-cong-cu">
+            <span id="tk-so-don-hien-thi"></span>
+            <label for="loc-trang-thai">Lọc theo trạng thái
+              <select id="loc-trang-thai" onchange="veDonHangCuaToi()">
+                <option value="">Tất cả đơn hàng</option>
+                <option>Chờ xử lý</option>
+                <option>Đang giao</option>
+                <option>Hoàn thành</option>
+                <option>Đã hủy</option>
+              </select>
+            </label>
+          </div>
+          <table class="bang tk-bang-don" id="bang-don">
+            <thead>
+              <tr>
+                <th scope="col">Mã đơn</th>
+                <th scope="col">Ngày đặt</th>
+                <th scope="col">Sản phẩm</th>
+                <th scope="col">Tổng thanh toán</th>
+                <th scope="col">Trạng thái / thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="don-hang"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ===== CHÂN TRANG (giống nhau ở mọi trang) ===== -->
+  <footer class="chan">
+    <div class="chan-luoi">
+      <div>
+        <h4>VEX PIXEL</h4>
+        <p>Cửa hàng Xiaomi và Google Pixel chính hãng.</p>
+      </div>
+      <div>
+        <h4>Sản phẩm</h4>
+        <a href="SanPham.html?dm=dt">Điện thoại</a>
+        <a href="SanPham.html?dm=mtb">Máy tính bảng</a>
+        <a href="SanPham.html?dm=tn">Tai nghe</a>
+        <a href="SanPham.html?dm=dh">Đồng hồ</a>
+      </div>
+      <div>
+        <h4>Địa chỉ cửa hàng</h4>
+        <p><b>Cơ sở 1:</b> Lê Quý Quỳnh, Mỹ Hào, Hưng Yên</p>
+        <p><b>Cơ sở 2:</b> Tuệ Tĩnh, Cẩm Giàng, Hải Dương</p>
+      </div>
+      <div>
+        <h4>Thông tin liên hệ</h4>
+        <div class="mang-xh">
+          <!-- Thay dấu # bằng đường link Facebook / Zalo của bạn, và đổi email bên dưới -->
+          <a class="dong-lh" href="#" target="_blank">
+            <span class="xh fb">
+              <svg viewBox="0 0 24 24"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H8v3h2.5V21h3z"/></svg>
+            </span>
+            Facebook
+          </a>
+          <a class="dong-lh" href="#" target="_blank">
+            <span class="xh zalo">Zalo</span>
+            Zalo
+          </a>
+          <a class="dong-lh" href="mailto:vexpixel@example.com">
+            <span class="xh mail">
+              <svg viewBox="0 0 24 24"><path d="M3 6h18v12H3z" fill="none" stroke="#fff" stroke-width="1.8"/><path d="m3 7 9 6.5L21 7" fill="none" stroke="#fff" stroke-width="1.8"/></svg>
+            </span>
+            vexpixel@example.com
+          </a>
+        </div>
+      </div>
+    </div>
+    <small>© 2026 VEX PIXEL. Đồ án 2 - Vũ Văn Vinh - 12524043</small>
+  </footer>
+
+  <!-- JavaScript đặt cuối trang để HTML tải xong trước -->
+  <script src="../JS/DuLieu.js?v=5"></script>
+  <script src="../JS/TienIch.js?v=33"></script>
+  <script src="../JS/TaiKhoan.js?v=11"></script>
+</body>
+</html>
